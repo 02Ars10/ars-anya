@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #2d201a;
+  background: #f1e6d5;
+}
+body { margin: 0; }
+main { max-width: 72rem; margin: 0 auto; padding: clamp(20px, 6vw, 70px); }
+h1 { font: 400 clamp(2.5rem, 7vw, 5rem) Georgia, serif; margin: 1.5rem 0; }
+a { color: #5c3b18; }
+.table-scroll { overflow: auto; margin-bottom: 1rem; border: 1px solid #a68762; border-radius: 7px; }
+table { width: 100%; min-width: 670px; border-collapse: collapse; text-align: left; }
+th, td { padding: .8rem 1rem; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #e4d3ba; }
+td { max-width: 22rem; border-top: 1px solid #b7a38a; }
+time { white-space: nowrap; }

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171310">
+<meta name="description" content="Приглашение на свадьбу Арсения и Анны">
+<title>Арсений и Анна — свадебное приглашение</title>
+<link rel="preload" href="forest-road.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="guest-effects.js" defer></script>
+</head>
+<body>
+<dialog class="envelope" aria-labelledby="envelope-title">
+  <div class="envelope-door envelope-door-left" aria-hidden="true"></div>
+  <div class="envelope-door envelope-door-right" aria-hidden="true"></div>
+  <div class="envelope-heading" id="envelope-title">
+    <strong>Вы приглашены на свадьбу</strong>
+  </div>
+  <div class="envelope-ribbon"><button class="envelope-seal" type="button" autofocus>Открыть</button></div>
+</dialog>
+<script>
+  if (!location.hash || location.hash === '#top') {
+    document.querySelector('.envelope').showModal?.();
+  }
+</script>
+<header class="hero" id="top">
+  <div class="scene" aria-hidden="true">
+    <div class="road-stage">
+      <img class="road-image" src="forest-road.webp" alt="" fetchpriority="high">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="wedding-roadster-veil.webp">
+        <img class="road-car" src="wedding-roadster.webp" alt="">
+      </picture>
+    </div>
+  </div>
+  <div class="masthead"><a href="#top" aria-label="Арсений и Анна">А<span>&amp;</span>А</a><a href="#timing">Тайминг</a></div>
+  <div class="hero-title">
+    <p class="eyebrow">Свадебное приглашение</p>
+    <h1 aria-label="Арсений и Анна" tabindex="-1"><span>Арсений</span><i>&amp;</i><span>Анна</span></h1>
+    <div class="wedding-countdown">
+      <time class="wedding-date" datetime="2027-07-17T00:00:00+03:00">17 июля 2027</time>
+      <div class="countdown" role="timer" aria-label="До свадьбы" hidden>
+        <span><b data-count="days"></b><small></small></span>
+        <span><b data-count="hours"></b><small></small></span>
+        <span><b data-count="minutes"></b><small></small></span>
+        <span><b data-count="seconds"></b><small></small></span>
+      </div>
+      <p class="wedding-caption">Вы приглашены на нашу свадьбу</p>
+    </div>
+  </div>
+  <a class="entry" href="#invitation">Открыть приглашение <span aria-hidden="true"></span></a>
+</header>
+<main>
+  <section id="invitation" class="invitation" aria-labelledby="guest-heading">
+    <div class="guest-layout">
+      <div class="guest-scene reveal">
+        <img class="guest-lane" src="guest-lane.webp" alt="" fetchpriority="low">
+        <div class="guest-approach">
+          <div class="guest-vehicle">
+            <img class="guest-car" src="guest-roadster-portraits.webp" alt="Арсений за рулём кабриолета. Рядом Анна с золотистой кошкой на руках." fetchpriority="low">
+            <canvas class="guest-car-motion" width="1100" height="733" aria-hidden="true"></canvas>
+            <button class="guest-hotspot guest-hotspot-car" type="button" data-car-effect="lights" title="Мигнуть фарами" aria-label="Мигнуть фарами"></button>
+            <button class="guest-hotspot guest-hotspot-bride" type="button" data-car-effect="veil" title="Развеять фату" aria-label="Развеять фату Анны"></button>
+            <button class="guest-hotspot guest-hotspot-groom" type="button" data-car-effect="steering" title="Повернуть руль" aria-label="Повернуть руль Арсения"></button>
+          </div>
+        </div>
+      </div>
+      <div class="guest-copy reveal">
+        <h2 id="guest-heading">Дорогие гости!</h2>
+        <p class="letter">Мы решили, что день, с которого начнётся наша семья, нужно разделить с самыми близкими. Поэтому приглашаем вас на нашу свадьбу.</p>
+        <p class="letter">Будут тёплые слова, музыка, танцы и много людей, которых мы любим. Приходите нарядными — остальное мы берём на себя.</p>
+      </div>
+    </div>
+  </section>
+  <section id="timing" class="timing" aria-labelledby="timing-heading">
+    <div class="timing-card reveal">
+      <img class="timing-crest" src="timing-crest.webp" alt="" loading="lazy">
+      <div class="timing-frame">
+        <h2 id="timing-heading">Тайминг</h2>
+        <ol class="timing-list">
+          <li><time datetime="15:00">15:00</time><span>Сбор гостей у ЗАГСа</span></li>
+          <li><time datetime="15:25">15:25</time><span>Государственная регистрация брака</span></li>
+          <li><time datetime="17:00">17:00</time><span>Праздничный ужин</span></li>
+          <li><time datetime="23:00">23:00</time><span>Финал вечера</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section id="rsvp" class="rsvp timing" aria-labelledby="rsvp-heading">
+    <div class="timing-card timing-frame rsvp-card reveal">
+      <h2 id="rsvp-heading">Вопросы для гостей</h2>
+      <form class="rsvp-form" method="post" action="/api/rsvp">
+        <label for="guest-name">Имя и фамилия <span aria-hidden="true">*</span></label>
+        <input id="guest-name" name="guestName" autocomplete="name" maxlength="120" required>
+        <fieldset>
+          <legend>Планируете ли Вы присутствовать? <span aria-hidden="true">*</span></legend>
+          <label><input type="radio" name="attendance" value="yes" required> Да, с удовольствием</label>
+          <label><input type="radio" name="attendance" value="no" required> Не смогу</label>
+        </fieldset>
+        <label for="guest-companions">Если Вы будете не одни, пожалуйста, заполните поле ниже:</label>
+        <input id="guest-companions" name="companions" maxlength="300">
+        <fieldset>
+          <legend>Ваши предпочтения</legend>
+          <label><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
+          <label><input type="checkbox" name="drinks" value="Белое вино"> Белое вино</label>
+          <label><input type="checkbox" name="drinks" value="Красное вино"> Красное вино</label>
+          <label><input type="checkbox" name="drinks" value="Виски"> Виски</label>
+          <label><input type="checkbox" name="drinks" value="Водка"> Водка</label>
+          <label><input type="checkbox" name="drinks" value="Не пью алкоголь"> Не пью алкоголь</label>
+        </fieldset>
+        <button type="submit">Отправить ответ</button>
+        <p class="rsvp-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section id="venue" class="venues timing" aria-labelledby="venue-heading">
+    <div class="venues-copy reveal">
+      <h2 id="venue-heading">Место проведения</h2>
+      <div class="venue-location">
+        <h3>ЗАГС</h3>
+        <p>г. Иваново, ул. Батурина, д. 13</p>
+      </div>
+      <div class="venue-location">
+        <h3>Ресторан «Шереметев»</h3>
+        <p>г. Иваново, ул. Наумова, д. 1</p>
+      </div>
+    </div>
+  </section>
+  <section id="calendar" class="calendar-section" aria-labelledby="calendar-heading">
+    <div class="calendar-inner reveal">
+      <h2 id="calendar-heading">Мы ждём вас</h2>
+      <div class="calendar-paper">
+        <table class="wedding-calendar">
+          <caption>Июль 2027</caption>
+          <thead>
+            <tr>
+              <th scope="col" abbr="Понедельник">Пн</th>
+              <th scope="col" abbr="Вторник">Вт</th>
+              <th scope="col" abbr="Среда">Ср</th>
+              <th scope="col" abbr="Четверг">Чт</th>
+              <th scope="col" abbr="Пятница">Пт</th>
+              <th scope="col" abbr="Суббота">Сб</th>
+              <th scope="col" abbr="Воскресенье">Вс</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+            <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+            <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td><time class="calendar-date" datetime="2027-07-17" aria-label="17 июля, день свадьбы">17<span class="calendar-firework" aria-hidden="true"><i style="--ray:0deg;--reach:52px"></i><i style="--ray:28deg;--reach:42px"></i><i style="--ray:56deg;--reach:57px"></i><i style="--ray:88deg;--reach:41px"></i><i style="--ray:120deg;--reach:54px"></i><i style="--ray:151deg;--reach:38px"></i><i style="--ray:183deg;--reach:51px"></i><i style="--ray:215deg;--reach:39px"></i><i style="--ray:245deg;--reach:54px"></i><i style="--ray:278deg;--reach:44px"></i><i style="--ray:310deg;--reach:60px"></i><i style="--ray:337deg;--reach:39px"></i></span></time></td><td>18</td></tr>
+            <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+            <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <img class="timing-crest calendar-crest" src="timing-crest.webp" alt="" loading="lazy">
+    </div>
+  </section>
+  <section id="farewell" class="farewell" aria-labelledby="farewell-heading">
+    <div class="farewell-scene reveal">
+      <picture class="farewell-poster">
+        <source media="(min-aspect-ratio: 1/1)" srcset="farewell-gallop-wide.webp">
+        <img src="farewell-gallop-portrait.webp" alt="Пара в свадебных нарядах и золотистая кошка на лесной дороге. Вид сверху." loading="lazy">
+      </picture>
+      <video class="farewell-video" muted playsinline preload="none" aria-hidden="true">
+        <source media="(min-aspect-ratio: 1/1)" src="farewell-gallop-wide.mp4" type="video/mp4">
+        <source src="farewell-gallop-portrait.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="farewell-title reveal">
+      <h2 id="farewell-heading">До встречи</h2>
+    </div>
+    <a class="farewell-return" href="#top">К началу</a>
+  </section>
+</main>
+</body>
+</html>
