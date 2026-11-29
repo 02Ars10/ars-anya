@@ -1,6 +1,6 @@
 const supabaseUrl = 'https://zeyrnlbqpbwfhqoixeqc.supabase.co';
 const supabaseKey = 'sb_publishable_EehbUPJtwcT0sq5jLC-ndA_utIc1qbO';
-const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
 const envelope = document.querySelector('.envelope');
 if (envelope.open) {
@@ -180,7 +180,7 @@ if (rsvpForm) {
       payload.submission_id = submissionId;
 
       // Отправляем в Supabase
-      const { data, error } = await supabase
+      const { data, error } = await supabaseClient
         .from('guest_responses') // Имя вашей таблицы в Supabase
         .insert([payload]);
 
