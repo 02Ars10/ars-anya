@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ответы гостей — Арсений и Анна</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #2d201a; background: #f1e6d5; }
+    body { margin: 0; }
+    main { max-width: 72rem; margin: 0 auto; padding: clamp(20px, 6vw, 70px); }
+    h1 { font: 400 clamp(2.5rem, 7vw, 5rem) Georgia, serif; margin: 1.5rem 0; }
+    a { color: #5c3b18; }
+    .table-scroll { overflow: auto; margin-bottom: 1rem; border: 1px solid #a68762; border-radius: 7px; }
+    table { width: 100%; min-width: 670px; border-collapse: collapse; text-align: left; }
+    th, td { padding: .8rem 1rem; vertical-align: top; overflow-wrap: anywhere; }
+    th { background: #e4d3ba; }
+    td { max-width: 22rem; border-top: 1px solid #b7a38a; }
+    time { white-space: nowrap; }
+    .error { color: #b00020; padding: 20px; background: #ffebee; border-radius: 5px; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="/">К приглашению</a>
+  <h1>Ответы гостей</h1>
+  <div id="status">Загрузка...</div>
+  <div class="table-scroll" id="table-container" style="display:none;">
+    <table>
+      <thead>
+        <tr>
+          <th>Имя и фамилия</th>
+          <th>Присутствие</th>
+          <th>Сопровождающие</th>
+          <th>Предпочтения</th>
+          <th>Дата и время</th>
+        </tr>
+      </thead>
+      <tbody id="guest-list"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // ВАШИ КЛЮЧИ ИЗ SUPABASE
+  const supabaseUrl = 'https://zeyrnlbqpbwfhqoixeqc.supabase.co';
+  const supabaseKey = 'sb_publishable_EehbUPJtwcT0sq5jLC-ndA_utIc1qbO';
+  const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+  async function loadGuests() {
+    const status = document.getElementById('status');
+    
+    // Запрашиваем данные из Supabase
+    const { data, error } = await supabaseClient
+      .from('guest_responses')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      status.className = 'error';
+      status.textContent = 'Ошибка загрузки: ' + error.message;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      status.textContent = 'Ответов пока нет.';
+      return;
+    }
+
+    status.style.display = 'none';
+    document.getElementById('table-container').style.display = 'block';
+    const tbody = document.getElementById('guest-list');
+
+    data.forEach(item => {
+      // Поддерживаем оба формата имен полей (старый и новый)
+      const name = item.guestName || item.guest_name || '—';
+      const attendance = item.attendance === 'yes' ? 'Да, с удовольствием' : (item.attendance === 'no' ? 'Не смогу' : '—');
+      const companions = item.companions || '—';
+      const drinks = Array.isArray(item.drinks) ? item.drinks.join(', ') : (item.drinks || '—');
+      
+      let dateStr = '—';
+      if (item.created_at) {
+        dateStr = new Date(item.created_at).toLocaleString('ru-RU', { 
+          day: '2-digit', month: '2-digit', year: 'numeric', 
+          hour: '2-digit', minute: '2-digit' 
+        });
+      }
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${name}</td>
+        <td>${attendance}</td>
+        <td>${companions}</td>
+        <td>${drinks}</td>
+        <td><time>${dateStr}</time></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  loadGuests();
+</script>
+</body>
+</html>
